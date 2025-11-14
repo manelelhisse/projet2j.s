@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes Fonctions JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f3f3f3;
+    }
+    h2 { color: #333; }
+    pre {
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Test de Fonctions JavaScript</h1>
+  <p>Ouvre la console (F12 → Console) pour voir les résultats.</p>
+
+  <h2>Code utilisé :</h2>
+  <pre>
+// ---------------- STRING FUNCTIONS ----------------
+
+function reverseString(str) {
+  return str.split("").reverse().join("");
+}
+
+function countCharacters(str) {
+  return str.length;
+}
+
+function capitalizeWords(sentence) {
+  return sentence
+    .split(" ")
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+// ---------------- ARRAY FUNCTIONS ----------------
+
+function findMax(arr) {
+  return Math.max(...arr);
+}
+
+function findMin(arr) {
+  return Math.min(...arr);
+}
+
+function sumArray(arr) {
+  return arr.reduce((sum, num) => sum + num, 0);
+}
+
+function filterArray(arr, conditionFunction) {
+  return arr.filter(conditionFunction);
+}
+
+// ---------------- MATH FUNCTIONS ----------------
+
+function factorial(n) {
+  if (n < 0) return "Not valid";
+  if (n === 0) return 1;
+  return n * factorial(n - 1);
+}
+
+function isPrime(num) {
+  if (num <= 1) return false;
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) return false;
+  }
+  return true;
+}
+
+function fibonacci(n) {
+  let sequence = [0, 1];
+  for (let i = 2; i < n; i++) {
+    sequence.push(sequence[i - 1] + sequence[i - 2]);
+  }
+  return sequence.slice(0, n);
+}
+
+// ---------------- TESTS ----------------
+
+console.log("Reverse:", reverseString("hello"));
+console.log("Count:", countCharacters("hello world"));
+console.log("Capitalize:", capitalizeWords("hello world"));
+
+let arr = [3, 12, 7, 20, 1];
+console.log("Max:", findMax(arr));
+console.log("Min:", findMin(arr));
+console.log("Sum:", sumArray(arr));
+console.log("Filter > 10:", filterArray(arr, n => n > 10));
+
+console.log("Factorial 5:", factorial(5));
+console.log("Is 11 prime:", isPrime(11));
+console.log("Fibonacci 10:", fibonacci(10));
+  </pre>
+
+</body>
+</html>
